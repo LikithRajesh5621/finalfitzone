@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitZone - Login</title>
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <h1>Welcome Back</h1>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-input">
+          <input type="password" id="password" required>
+          <button type="button" class="toggle-password" onclick="togglePassword('password', this)">
+            Show Password
+          </button>
+        </div>
+        <span class="error-message" id="passwordError"></span>
+      </div>
+
+      <div id="error-message" class="error-message"></div>
+      <button type="submit" class="btn-login">
+        <span id="loading-spinner" class="spinner"></span>
+        Login
+      </button>
+    </form>
+    <p class="auth-footer">
+      Don't have an account? <a href="signup.html">Sign up</a>
+    </p>
+  </div>
+  <script type="module" src="js/login.js"></script>
+
+  <script>
+    function togglePassword(fieldId, button) {
+      const input = document.getElementById(fieldId);
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      button.textContent = isHidden ? 'Hide Password' : 'Show Password';
+    }
+  </script>
+</body>
+</html>

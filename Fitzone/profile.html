@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | FitZone</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>FitZone</h2>
+      </div>
+      <ul class="sidebar-links">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="workout.html">💪 Workouts</a></li>
+        <li><a href="nutrition.html">🥗 Nutrition</a></li>
+        <li class="active"><a href="profile.html">👤 Profile</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="profile-header">
+        <div class="profile-avatar">
+          <img src="assets/images/default-avatar.jpg" alt="Profile" id="userAvatar">
+          <button class="edit-avatar">
+            <img src="assets/icons/camera.svg" alt="Edit">
+          </button>
+        </div>
+        <h1 id="profileName">Alex Johnson</h1>
+        <p>Member since <span id="joinDate">June 2023</span></p>
+      </header>
+
+      <section class="profile-section">
+        <h2>Personal Information</h2>
+        <form id="profileForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" value="Alex Johnson">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" value="alex@example.com">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select id="gender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="birthdate">Birthdate</label>
+              <input type="date" id="birthdate" value="1990-05-15">
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="profile-section">
+        <h2>Fitness Goals</h2>
+        <form id="goalsForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="weightGoal">Weight Goal (kg)</label>
+              <input type="number" id="weightGoal" value="78">
+            </div>
+            <div class="form-group">
+              <label for="activityLevel">Activity Level</label>
+              <select id="activityLevel">
+                <option value="sedentary">Sedentary</option>
+                <option value="light">Light Exercise</option>
+                <option value="moderate" selected>Moderate Exercise</option>
+                <option value="active">Active</option>
+                <option value="very-active">Very Active</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="fitnessGoal">Primary Fitness Goal</label>
+            <select id="fitnessGoal">
+              <option value="weight-loss">Weight Loss</option>
+              <option value="muscle-gain" selected>Muscle Gain</option>
+              <option value="maintenance">Maintenance</option>
+              <option value="endurance">Endurance</option>
+            </select>
+          </div>
+        </form>
+      </section>
+
+      <section class="profile-section">
+        <h2>Body Measurements</h2>
+        <form id="measurementsForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="height">Height (cm)</label>
+              <input type="number" id="height" value="178">
+            </div>
+            <div class="form-group">
+              <label for="weight">Current Weight (kg)</label>
+              <input type="number" id="weight" value="82">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="waist">Waist (cm)</label>
+              <input type="number" id="waist" value="86">
+            </div>
+            <div class="form-group">
+              <label for="chest">Chest (cm)</label>
+              <input type="number" id="chest" value="102">
+            </div>
+          </div>
+        </form>
+         <h2>Daily Nutrition Goals</h2>
+        <p id="macroDisplay"></p>
+      </section>
+      
+       
+
+      <div class="profile-actions">
+        <button class="btn-outline" onclick="window.location.reload()">Cancel</button>
+        <button class="btn-primary" id="saveProfileBtn">Save Changes</button>
+      </div>
+    </main>
+  </div>
+
+<!-- END of profile HTML -->
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    const stored = localStorage.getItem('user');
+    if (!stored) return;
+    const { email } = JSON.parse(stored);
+
+    try {
+      const res = await fetch(`http://localhost:5000/api/users/${email}`);
+      if (!res.ok) throw new Error("Failed to load profile");
+      const user = await res.json();
+
+      // Populate form fields
+      document.getElementById('fullName').value = user.name || '';
+      document.getElementById('email').value = user.email || '';
+      document.getElementById('gender').value = user.gender || '';
+      document.getElementById('birthdate').value = user.birthdate || '';
+      document.getElementById('weightGoal').value = user.weightGoal || '';
+      document.getElementById('activityLevel').value = user.activityLevel || '';
+      document.getElementById('fitnessGoal').value = user.fitnessGoal || '';
+      document.getElementById('height').value = user.height || '';
+      document.getElementById('weight').value = user.weight || '';
+      document.getElementById('waist').value = user.waist || '';
+      document.getElementById('chest').value = user.chest || '';
+
+      // Show calculated macros
+      if (user.calorieGoal) {
+        document.getElementById('macroDisplay').innerHTML = `
+          <strong>Calories:</strong> ${user.calorieGoal} kcal &nbsp; | &nbsp;
+          <strong>Protein:</strong> ${user.proteinGoal}g &nbsp; | &nbsp;
+          <strong>Carbs:</strong> ${user.carbsGoal}g &nbsp; | &nbsp;
+          <strong>Fat:</strong> ${user.fatGoal}g
+        `;
+      }
+
+      document.getElementById("profileName").textContent = user.name || "FitZone User";
+      document.getElementById("joinDate").textContent = new Date(user.createdAt).toLocaleDateString('en-GB');
+
+    } catch (err) {
+      console.error("❌ Error loading profile:", err);
+      alert("Failed to load profile. Please try again.");
+    }
+
+    // Handle Save Changes
+    document.getElementById('saveProfileBtn').addEventListener('click', async () => {
+      const updatedUser = {
+        name: document.getElementById('fullName').value,
+        gender: document.getElementById('gender').value,
+        birthdate: document.getElementById('birthdate').value,
+        weightGoal: document.getElementById('weightGoal').value,
+        activityLevel: document.getElementById('activityLevel').value,
+        fitnessGoal: document.getElementById('fitnessGoal').value,
+        height: document.getElementById('height').value,
+        weight: document.getElementById('weight').value,
+        waist: document.getElementById('waist').value,
+        chest: document.getElementById('chest').value
+      };
+
+      try {
+        const res = await fetch(`http://localhost:5000/api/users/${email}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updatedUser)
+        });
+
+        const data = await res.json();
+        localStorage.setItem('user', JSON.stringify(data.user));
+        alert('✅ Profile updated!');
+
+        // Update macro display
+        if (data.user.calorieGoal) {
+          document.getElementById('macroDisplay').innerHTML = `
+            <strong>Calories:</strong> ${data.user.calorieGoal} kcal &nbsp; | &nbsp;
+            <strong>Protein:</strong> ${data.user.proteinGoal}g &nbsp; | &nbsp;
+            <strong>Carbs:</strong> ${data.user.carbsGoal}g &nbsp; | &nbsp;
+            <strong>Fat:</strong> ${data.user.fatGoal}g
+          `;
+        }
+
+      } catch (err) {
+        alert('❌ Failed to update profile');
+        console.error(err);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
+
+
+
+</body>
+</html>

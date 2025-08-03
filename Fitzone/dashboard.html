@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard | FitZone</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  
+
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>FitZone</h2>
+      </div>
+      <ul class="sidebar-links">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li class="active"><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="workout.html">💪 Workouts</a></li>
+        <li><a href="nutrition.html">🥗 Nutrition</a></li>
+        <li><a href="profile.html">👤 Profile</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="main-content">
+      <header class="dashboard-header">
+        <h1>Welcome Back, <span id="username">User</span>!</h1>
+        <div class="date-display" id="currentDate"></div>
+        <button class="btn logout-btn" onclick="logout()">Logout</button>
+      </header>
+
+      <!-- Statistics Overview -->
+      <section class="stats-overview">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: rgba(255, 94, 91, 0.1);">
+            <img src="assets/icons/workout.svg" alt="Workouts">
+          </div>
+          <div class="stat-info">
+            <h3>Workouts</h3>
+            <p class="stat-value" id="workoutCount">--</p>
+            <p class="stat-change">This week</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="background: rgba(0, 206, 203, 0.1);">
+            <img src="assets/icons/weight.svg" alt="Weight">
+          </div>
+          <div class="stat-info">
+            <h3>Weight</h3>
+            <p class="stat-value" id="latestWeight">--<span>kg</span></p>
+            <p class="stat-change">Latest entry</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="background: rgba(255, 193, 69, 0.1);">
+            <img src="assets/icons/calories.svg" alt="Calories">
+          </div>
+          <div class="stat-info">
+            <h3>Calories</h3>
+            <p class="stat-value" id="averageCalories">--</p>
+            <p class="stat-change">Today</p>
+          </div>
+        </div>
+      </section>
+        
+      <!-- Weekly and Monthly Progress -->
+      <section class="weekly-monthly-progress">
+        <h2>Weekly Progress</h2>
+         <p id="weeklyWorkouts">Workouts: --</p>
+         <p id="weeklyCalories">Calories: --</p>
+
+        <h2>Monthly Progress</h2>
+         <p id="monthlyWorkouts">Workouts: --</p>
+         <p id="monthlyCalories">Calories: --</p>
+      </section>
+      <!-- Chart Visualizations -->
+      <section class="progress-charts">
+        <div class="chart-card">
+         <h2>Weekly Calories</h2>
+           <canvas id="weeklyCaloriesChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+         <h2>Monthly Workouts</h2>
+           <canvas id="monthlyWorkoutsChart"></canvas>
+        </div>
+      </section>
+
+
+
+      <!-- Recent Activity -->
+      <section class="recent-activity">
+        <h2>Recent Activity</h2>
+        <div class="activity-list" id="activityList">
+          <!-- Items added dynamically -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  ]
+  
+  <script>
+    // Logout helper
+    function logout() {
+      localStorage.removeItem("user");
+      localStorage.removeItem("token");
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   <script src="js/dashboard.js"></script>
+   
+  
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workouts | FitZone</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/workout.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>FitZone</h2>
+      </div>
+      <ul class="sidebar-links">
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li class="active"><a href="workout.html">💪 Workouts</a></li>
+        <li><a href="nutrition.html">🥗 Nutrition</a></li>
+        <li><a href="profile.html">👤 Profile</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="section-header">
+        <h1>Today's Workout</h1>
+        <button class="btn-primary" id="newWorkoutBtn">+ New Workout</button>
+      </header>
+
+      <!-- Workout Form -->
+      <section class="form-section" id="workoutForm" style="display: none;">
+        <form id="exerciseForm">
+          <div class="form-row">
+            <label>Exercise
+  <input type="text" id="exercise" placeholder="e.g. Deadlift, Push-ups" required />
+  </label>
+
+
+            <label>Sets
+              <input type="number" id="sets" value="3" min="1" max="10" required />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>Reps
+              <input type="number" id="reps" value="10" min="1" max="50" required />
+            </label>
+
+            <label>Weight (kg)
+              <input type="number" id="weight" value="20" step="0.5" min="0" />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-outline" id="cancelWorkoutBtn">Cancel</button>
+            <button type="submit" class="btn-primary">Save Exercise</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Workout Cards -->
+      <section class="workout-list">
+        <div class="workout-card">
+          <div class="workout-card-header">
+            <h3>Chest & Triceps</h3>
+            <span class="workout-date">Today, 10:30 AM</span>
+          </div>
+          <ul class="exercise-list">
+            <li class="exercise-item">
+              <div class="exercise-info">
+                <span class="exercise-name">Bench Press</span>
+                <span class="exercise-sets">3 × 10 @ 60kg</span>
+              </div>
+              <div class="exercise-actions">
+                <button class="icon-btn"><img src="assets/icons/edit.svg" alt="Edit"></button>
+                <button class="icon-btn"><img src="assets/icons/delete.svg" alt="Delete"></button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/workout.js"></script>
+</body>
+</html>

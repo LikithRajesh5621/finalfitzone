@@ -1,0 +1,210 @@
+body {
+  margin: 0;
+  font-family: 'Open Sans', sans-serif;
+  background-color: #111;
+  color: #fff;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background-color: #1a1a1a;
+  width: 220px;
+  padding: 2rem 1rem;
+  border-right: 1px solid #333;
+}
+
+.logo {
+  color: #e50914;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.sidebar-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-links li {
+  margin-bottom: 1.2rem;
+}
+
+.sidebar-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem;
+  display: block;
+  border-radius: 6px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.sidebar-links li.active a,
+.sidebar-links a:hover {
+  background-color: #e50914;
+  color: #fff;
+  transform: scale(1.03);
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.dashboard-header h1 {
+  font-size: 1.8rem;
+  color: #e50914;
+}
+
+.date-display {
+  font-size: 1rem;
+  color: #ccc;
+}
+
+.stats-overview {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  flex: 1;
+  background-color: #1f1f1f;
+  border-radius: 10px;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  border: 1px solid #2a2a2a;
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: scale(1.02);
+}
+
+.stat-icon img {
+  width: 40px;
+  height: 40px;
+}
+
+.stat-info h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #e50914;
+  margin: 0.5rem 0;
+}
+
+.stat-change {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.progress-charts {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.chart-card {
+  flex: 1;
+  background-color: #1f1f1f;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+}
+
+.chart-card h2 {
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.recent-activity {
+  background-color: #1f1f1f;
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid #2a2a2a;
+}
+
+.recent-activity h2 {
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.activity-item {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  border-bottom: 1px solid #333;
+  padding-bottom: 1rem;
+}
+
+.activity-icon img {
+  width: 40px;
+  height: 40px;
+}
+
+.activity-details h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.activity-details p {
+  margin: 0.3rem 0;
+  color: #aaa;
+}
+
+.activity-time {
+  font-size: 0.8rem;
+  color: #777;
+}
+/* Logout Button Style */
+.btn {
+  padding: 10px 20px;
+  background-color: #e50914; /* Red FitZone theme */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-family: 'Open Sans', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #b20710;
+  transform: scale(1.05);
+}
+
+.logout-btn {
+  margin-left: auto;
+  margin-top: 0.5rem;
+}
+

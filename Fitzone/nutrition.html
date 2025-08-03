@@ -1,0 +1,120 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nutrition | FitZone</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/nutrition.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <h2>FitZone</h2>
+        </div>
+        <ul class="sidebar-links">
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="dashboard.html">📊 Dashboard</a></li>
+          <li><a href="workout.html">💪 Workouts</a></li>
+          <li class="active"><a href="nutrition.html">🥗 Nutrition</a></li>
+          <li><a href="profile.html">👤 Profile</a></li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="section-header">
+          <h1>Nutrition Tracker</h1>
+          <button class="btn-primary" id="addMealBtn">+ Add Meal</button>
+        </header>
+        <!-- Daily Nutrition Goals -->
+        <section class="daily-goals">
+         <h2>Daily Nutrition Goals</h2>
+          <p id="macroDisplay"></p>
+        </section>
+
+
+        <!-- Calorie Progress -->
+        <section class="calorie-progress">
+          <h2>Daily Calories</h2>
+          <div class="calorie-count">
+            <span id="caloriesConsumed">0</span> / 
+            <span id="calorieGoal">2300</span> kcal
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="calorieProgressBar" style="width: 0%;"></div>
+          </div>
+        </section>
+
+        <!-- Macronutrient Breakdown -->
+        <section class="macro-breakdown">
+          <h2>Macronutrients</h2>
+          <div class="macro-grid">
+            <div class="macro-card protein">
+              <h3>Protein</h3>
+              <div class="macro-amount"><span class="macro-value">0</span>g</div>
+              <div class="macro-progress"><div class="macro-progress-bar"></div></div>
+            </div>
+            <div class="macro-card carbs">
+              <h3>Carbs</h3>
+              <div class="macro-amount"><span class="macro-value">0</span>g</div>
+              <div class="macro-progress"><div class="macro-progress-bar"></div></div>
+            </div>
+            <div class="macro-card fat">
+              <h3>Fat</h3>
+              <div class="macro-amount"><span class="macro-value">0</span>g</div>
+              <div class="macro-progress"><div class="macro-progress-bar"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Meal List -->
+        <section class="meal-logging">
+          <h2>Today's Meals</h2>
+          <div class="meal-list"></div>
+        </section>
+
+        <!-- Meal Modal -->
+        <div class="modal-overlay" id="mealModal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2>Add Meal</h2>
+              <button class="icon-btn close-modal"><img src="assets/icons/close.svg" alt="Close"></button>
+            </div>
+            <form id="mealForm">
+              <div class="form-group">
+                <label for="mealName">Meal Name</label>
+                <input type="text" id="mealName" required>
+              </div>
+              <div class="form-group">
+                <label for="mealTime">Time</label>
+                <input type="time" id="mealTime" required>
+              </div>
+              <div class="form-group">
+                <label for="mealDescription">Description</label>
+                <textarea id="mealDescription"></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Calories</label><input type="number" id="calories"></div>
+                <div class="form-group"><label>Protein (g)</label><input type="number" id="protein"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Carbs (g)</label><input type="number" id="carbs"></div>
+                <div class="form-group"><label>Fat (g)</label><input type="number" id="fat"></div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn-outline close-modal">Cancel</button>
+                <button type="submit" class="btn-primary">Save Meal</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/nutrition.js"></script>
+  </body>
+  </html>
